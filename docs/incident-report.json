@@ -1,0 +1,221 @@
+[
+  {
+    "title": "Booked at 2:58, nagged at 3:00",
+    "before": [
+      {
+        "what": "No \"you haven't picked a time\" text after she booked",
+        "ok": false
+      },
+      {
+        "what": "She still gets the booking confirmation",
+        "ok": true
+      }
+    ],
+    "with_the_kit": [
+      {
+        "what": "No \"you haven't picked a time\" text after she booked",
+        "ok": true
+      },
+      {
+        "what": "She still gets the booking confirmation",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "title": "Booked while a text is queued, and the webhook is lost",
+    "before": [
+      {
+        "what": "The queued text was stopped by the check right before sending",
+        "ok": false
+      },
+      {
+        "what": "The regular check then finds the booking and confirms it",
+        "ok": true
+      }
+    ],
+    "with_the_kit": [
+      {
+        "what": "The queued text was stopped by the check right before sending",
+        "ok": true
+      },
+      {
+        "what": "The regular check then finds the booking and confirms it",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "title": "The call moves to another day",
+    "before": [
+      {
+        "what": "Every reminder shows the new time",
+        "ok": false
+      },
+      {
+        "what": "They go out 24 hours and 1 hour before the new time",
+        "ok": false
+      }
+    ],
+    "with_the_kit": [
+      {
+        "what": "Every reminder shows the new time",
+        "ok": true
+      },
+      {
+        "what": "They go out 24 hours and 1 hour before the new time",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "title": "The same person applies twice",
+    "before": [
+      {
+        "what": "One contact",
+        "ok": false
+      },
+      {
+        "what": "One opportunity",
+        "ok": false
+      },
+      {
+        "what": "One rep",
+        "ok": false
+      },
+      {
+        "what": "One follow-up text",
+        "ok": false
+      }
+    ],
+    "with_the_kit": [
+      {
+        "what": "One contact",
+        "ok": true
+      },
+      {
+        "what": "One opportunity",
+        "ok": true
+      },
+      {
+        "what": "One rep",
+        "ok": true
+      },
+      {
+        "what": "One follow-up text",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "title": "Cancelled, rebooked, then a no-show",
+    "before": [
+      {
+        "what": "One \"cancelled\" text and one \"we missed you\" text",
+        "ok": true
+      },
+      {
+        "what": "No reminders for the cancelled call",
+        "ok": false
+      },
+      {
+        "what": "No follow-up from the old cancellation after she booked again",
+        "ok": true
+      }
+    ],
+    "with_the_kit": [
+      {
+        "what": "One \"cancelled\" text and one \"we missed you\" text",
+        "ok": true
+      },
+      {
+        "what": "No reminders for the cancelled call",
+        "ok": true
+      },
+      {
+        "what": "No follow-up from the old cancellation after she booked again",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "title": "GoHighLevel retries a step",
+    "before": [
+      {
+        "what": "The text goes out once",
+        "ok": false
+      }
+    ],
+    "with_the_kit": [
+      {
+        "what": "The text goes out once",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "title": "A webhook breaks at 3:00",
+    "before": [
+      {
+        "what": "Lena's missed text was found and sent once",
+        "ok": false
+      }
+    ],
+    "with_the_kit": [
+      {
+        "what": "Lena's missed text was found and sent once",
+        "ok": true
+      },
+      {
+        "what": "Pressing Recover again sends nothing",
+        "ok": true
+      },
+      {
+        "what": "Omar booked in the meantime, so his old text was not sent",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "title": "Did that text go out?",
+    "before": [
+      {
+        "what": "The text went out once",
+        "ok": false
+      }
+    ],
+    "with_the_kit": [
+      {
+        "what": "The text is listed as unclear",
+        "ok": true
+      },
+      {
+        "what": "Recovery finds it in the conversation and does not send it again",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "title": "A person takes over, another says STOP",
+    "before": [
+      {
+        "what": "No automatic texts to Lena after Ana stepped in",
+        "ok": false
+      },
+      {
+        "what": "No texts to Omar after STOP",
+        "ok": true
+      }
+    ],
+    "with_the_kit": [
+      {
+        "what": "No automatic texts to Lena after Ana stepped in",
+        "ok": true
+      },
+      {
+        "what": "No texts to Omar after STOP",
+        "ok": true
+      }
+    ]
+  }
+]
