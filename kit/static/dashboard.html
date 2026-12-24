@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow reliability kit</title>
+<link rel="icon" href="/static/icon.svg">
+<style>
+@font-face{font-family:RH;src:url(/static/fonts/red-hat-text-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:RH;src:url(/static/fonts/red-hat-text-latin-500-normal.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:RH;src:url(/static/fonts/red-hat-text-latin-600-normal.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:RH;src:url(/static/fonts/red-hat-text-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:RHM;src:url(/static/fonts/red-hat-mono-latin-500-normal.woff2);font-weight:500;font-display:swap}
+:root{--ink:#10231d;--soft:#4d625a;--line:#c5d2cb;--bg:#edf2ee;--card:#fff;--pine:#0f3d33;--good:#0f6b4c;--good-bg:#d3ecdf;--bad:#a8321a;--bad-bg:#fbdcd2;--rail:#dfe8e2}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 RH,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2a7fff;outline-offset:2px}
+header{background:var(--pine);color:#fff;padding:14px 28px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:700}
+nav{display:flex;gap:4px}nav button{background:none;border:0;color:#b9d2c8;padding:8px 14px;border-radius:7px;font-weight:600}
+nav button[aria-selected=true]{background:#245c4e;color:#fff}nav button:hover{color:#fff}
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);max-width:1500px;margin:0 auto}
+.list{padding:22px 0 40px 28px}
+.item{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 16px;border-radius:9px;margin-bottom:2px}
+.item:hover{background:#e0e9e3}.item[aria-current=true]{background:#fff}
+.item b{font-weight:600;display:block;line-height:1.35}.item span{color:var(--soft);font-size:14.5px}
+main{padding:26px 36px 60px;min-width:0}
+h2{font-size:27px;line-height:1.2;letter-spacing:-.02em;margin:0 0 4px;font-weight:700}
+.sub{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 230px minmax(0,1fr)}
+.head{font-weight:700;padding:12px 0 14px;font-size:17px;position:sticky;top:0;background:var(--bg);z-index:1}
+.head.l{text-align:right;padding-right:28px;color:var(--bad)}.head.r{padding-left:28px;color:var(--good)}
+.mid{background:var(--rail);padding:12px 16px;text-align:center;font-size:14.5px;line-height:1.4}
+.mid time{font:500 14px RHM,monospace;display:block;color:var(--soft)}
+.mid.first{border-radius:12px 12px 0 0}.mid.last{border-radius:0 0 12px 12px}
+.cell{padding:12px 28px;display:flex;flex-direction:column;gap:8px;min-width:0}.cell.l{align-items:flex-end}
+.sms{background:var(--card);border-radius:14px;padding:10px 14px;max-width:360px;overflow-wrap:anywhere;line-height:1.42;font-size:15.5px}
+.l .sms{border-bottom-right-radius:4px}.r .sms{border-bottom-left-radius:4px}
+.sms small{display:block;color:var(--soft);font-size:13px;font-weight:600}
+.sms.bad{background:var(--bad-bg)}.sms.bad small{color:var(--bad)}
+.held{color:var(--soft);font-size:14.5px;max-width:340px;border:1.5px dashed #8fa69b;border-radius:10px;padding:8px 12px}
+.l .held{border-color:#d49a88}
+.results{display:grid;grid-template-columns:minmax(0,1fr) 230px minmax(0,1fr);margin-top:14px;border-top:2px solid var(--ink)}
+.results div{padding:11px 28px;border-bottom:1px solid var(--line)}.results .q{padding:11px 10px;text-align:center;font-size:14.5px;line-height:1.35}
+.results .l{text-align:right}
+.yes,.no{font-weight:700}.yes{color:var(--good)}.no{color:var(--bad)}.na{color:var(--soft)}
+.card{background:#fff;border-radius:12px;padding:20px 22px;margin-bottom:14px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.card p{margin:3px 0 0;color:var(--soft);max-width:64ch}.card b{font-weight:700}
+.primary{background:var(--pine);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:600}.primary:disabled{opacity:.5;cursor:default}
+.wide{max-width:1000px;margin:0 auto;padding:30px 28px 60px}
+h3{font-size:18px;margin:34px 0 10px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}td,th{text-align:left;padding:11px 16px;border-bottom:1px solid var(--rail);vertical-align:top}th{font-weight:600;color:var(--soft);font-size:14.5px}
+.scroll{overflow-x:auto}td time{font:500 14px RHM,monospace;white-space:nowrap}
+.msg{font-weight:600;padding:12px 0}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.list{padding:16px;display:flex;overflow-x:auto;gap:6px}.item{flex:0 0 230px;background:#e3ebe6}main{padding:14px 16px 50px}
+.grid,.results{grid-template-columns:1fr 1fr}.mid,.results .q{grid-column:1/-1;grid-row:auto;order:0}.mid{border-radius:8px!important;margin-top:8px}.cell{padding:10px 6px}.head.l{text-align:left;padding:10px 6px}.head.r{padding:10px 6px}.head.m{display:none}.cell.l{align-items:flex-start}.l .sms{border-radius:14px 14px 14px 4px}.results .l{text-align:left}.results div{padding:8px 6px}.results .q{border:0;padding-top:14px;text-align:left;font-weight:600}header{padding:12px 16px;gap:10px 20px}}
+</style>
+</head>
+<body>
+<header><h1>Workflow reliability kit</h1><nav role="tablist"><button role="tab" id="t-inc" aria-selected="true">Incidents</button><button role="tab" id="t-live" aria-selected="false">Missed texts</button></nav></header>
+<div class="layout" id="v-inc"><div class="list" id="list"></div><main id="stage"><p>Playing the incidents…</p></main></div>
+<div class="wide" id="v-live" hidden></div>
+<script>
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const api=async(u,b)=>{const r=await fetch(u,b===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'kit'},body:JSON.stringify(b)});if(!r.ok)throw new Error('Request failed ('+r.status+')');return r.json()};
+let inc=null,tz='America/New_York',cur=null;
+const clock=(s,o)=>new Date(s).toLocaleString('en-US',{timeZone:tz,...(o||{weekday:'short',hour:'numeric',minute:'2-digit'})});
+function stage(){
+  const d=inc.find(i=>i.key===cur),m=$('stage');
+  $('list').replaceChildren(...inc.map(i=>{const b=el('button','item');b.setAttribute('aria-current',i.key===cur);b.append(el('b','',i.title),el('span','',i.story));b.onclick=()=>{cur=i.key;stage()};return b}));
+  const good=d.after.texts.map(x=>x.name+x.text),rows=new Map(),row=(at)=>{const k=at.slice(0,16);if(!rows.has(k))rows.set(k,{at,l:[],m:[],r:[]});return rows.get(k)};
+  for(const[side,c]of[['before','l'],['after','r']]){for(const e of d[side].events){const r=row(e.at);if(e.kind==='event'){if(!r.m.includes(e.text))r.m.push(e.text)}else r[c].push(el('div','held',e.text))}
+    for(const t of d[side].texts){const id=x=>x.name+x.text,i=side==='before'?good.indexOf(id(t)):0;if(side==='before'&&i>=0)good.splice(i,1);const s=el('div','sms'+(i<0?' bad':''));s.append(el('small','','To '+t.name+(i<0?', should not have been sent':'')),document.createTextNode(t.text));row(t.at)[c].push(s)}}
+  const g=el('div','grid');g.append(el('div','head l','Common setup'),el('div','head m'),el('div','head r','With the kit'));
+  const list=[...rows.values()].sort((a,b)=>new Date(a.at)-new Date(b.at));
+  list.forEach((r,i)=>{const L=el('div','cell l'),R=el('div','cell r'),M=el('div','mid'+(i?'':' first')+(i===list.length-1?' last':''));L.append(...r.l);R.append(...r.r);const t=el('time','',clock(r.at));M.append(t,...r.m.map(x=>el('div','',x)));if(innerWidth<=980)g.append(M,L,R);else g.append(L,M,R)});
+  const res=el('div','results');const n=innerWidth<=980;
+  for(const c of d.after.checks){const b=d.before.checks.find(x=>x.what===c.what),mk=(o,cl)=>{const v=el('div',cl);v.append(el('span',o==null?'na':o?'yes':'no',o==null?'Not possible':o?'✓ Passed':'✕ Failed'));return v},q=el('div','q',c.what);if(n)res.append(q,mk(b?b.ok:null,'l'),mk(c.ok,'r'));else res.append(mk(b?b.ok:null,'l'),q,mk(c.ok,'r'))}
+  m.replaceChildren(el('h2','',d.title),el('p','sub',d.story+' Both sides get the same events on a simulated GoHighLevel. The right side runs the kit\'s real rules.'),g,res);
+}
+async function live(){
+  const d=await api('/api/overview'),v=$('v-live');tz=d.timezone;v.replaceChildren(el('h2','','Missed texts'),el('p','sub',(d.demo?'Demo data, stopped at a fixed moment. ':'')+'These should have gone out, but the request from GoHighLevel failed or the send was never confirmed. Recover checks the conversation and the calendar first, so nobody gets a text twice.'));
+  const out=el('p','msg');out.setAttribute('role','status');
+  if(!d.missed.length)v.append(el('p','','Nothing is missed right now.'));
+  for(const x of d.missed){const c=el('div','card'),l=el('div'),b=el('button','primary','Recover');l.append(el('b','',(d.names[x.contact_id]||x.contact_id)+', due '+clock(x.due)),el('p','',x.text),el('p','',x.problem));b.onclick=async()=>{b.disabled=true;let r;try{r=await api('/api/recover',{contact_id:x.contact_id,step:x.step})}catch(e){r={reason:e.message}}await live();$('v-live').querySelector('.msg').textContent=(d.names[x.contact_id]||'')+': '+r.reason};c.append(l,b);v.append(c)}
+  v.append(out);
+  const tab=(h,cols,rows)=>{v.append(el('h3','',h));const w=el('div','scroll'),t=el('table'),r=el('tr');cols.forEach(c=>r.append(el('th','',c)));t.append(r);rows.forEach(cs=>{const r=el('tr');cs.forEach(c=>{const td=el('td');td.append(c instanceof Node?c:document.createTextNode(c));r.append(td)});t.append(r)});w.append(t);v.append(w)};
+  tab('Who is in which workflow',['Person','Workflow','Appointment'],d.people.map(p=>[d.names[p.contact_id],p.workflow?d.workflows[p.workflow]:'None',p.appointment_start?clock(p.appointment_start,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'']));
+  const W={blocked:'Held back',held:'Waiting',sent:'Sent',moved:'Moved',applied:'Applied',merged:'Merged',recovered:'Recovered',dropped:'Dropped',takeover:'Takeover',handback:'Handed back',opt_out:'Opted out',opt_in:'Opted in',sync_failed:'GoHighLevel error',duplicate:'Possible duplicate'};
+  tab('What happened',['Time','Person','Event','Detail'],d.log.map(l=>[el('time','',clock(l.at,{weekday:'short',hour:'numeric',minute:'2-digit'})),d.names[l.contact_id]||'',W[l.event]||l.event,l.detail]));
+}
+const show=async v=>{$('t-inc').setAttribute('aria-selected',v==='inc');$('t-live').setAttribute('aria-selected',v==='live');$('v-inc').hidden=v!=='inc';$('v-live').hidden=v!=='live';try{if(v==='live')return await live();if(!inc){const d=await api('/api/incidents');inc=d.incidents;cur=inc[0].key}tz='America/New_York';stage()}catch(e){($(v==='live'?'v-live':'stage')).replaceChildren(el('p','','Could not load: '+e.message))}};
+$('t-inc').onclick=()=>show('inc');$('t-live').onclick=()=>show('live');let nw=innerWidth<=980;addEventListener('resize',()=>{if(inc&&nw!==(nw=innerWidth<=980))stage()});show('inc');
+</script>
+</body>
+</html>

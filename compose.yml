@@ -1,0 +1,9 @@
+services:
+  kit:
+    build: .
+    env_file: .env
+    volumes: ["data:/app/data", "./config:/app/config:ro"]
+    ports: ["127.0.0.1:8020:8020"]   # put a reverse proxy with https in front
+    restart: unless-stopped
+volumes:
+  data:
