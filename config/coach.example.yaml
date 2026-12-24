@@ -1,0 +1,11 @@
+# One file per coach. Used for the audit and the setup checklist.
+coach: Northline Coaching
+timezone: America/New_York
+booking_link: https://example.com/book
+calendar: Intro call
+pipeline: Coaching sales
+stages: [Applied, Booked, Showed, Won, Lost]
+reps:                      # GoHighLevel user ids. New applications take turns.
+  - {id: user_ana, name: Ana}
+  - {id: user_ben, name: Ben}
+sender_number: "+12125550100"

@@ -1,0 +1,10 @@
+[project]
+name = "ghl-workflow-reliability-kit"
+version = "1.0.0"
+description = "Stops GoHighLevel workflows from sending the wrong text, sending twice, or missing one without anyone noticing."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

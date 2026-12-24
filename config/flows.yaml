@@ -1,0 +1,39 @@
+# The four workflows, in one place. The simulator, the guard, the audit, the build guide and the PDF all read this file.
+# after:  time since the person entered the workflow      before: time before the appointment starts
+version: 1
+quiet_hours: {from: "08:00", until: "21:00"}   # no texts outside these local hours; they wait until the next morning
+
+workflows:
+  not_booked:
+    name: "RK 1 - Not booked"
+    enters: "An application arrives and the person has no upcoming appointment"
+    needs: no_upcoming_appointment
+    steps:
+      - {key: nb_1, after: 15m, text: "Hi {first_name}, thanks for applying! You haven't picked a time yet. Grab one here: {booking_link}"}
+      - {key: nb_2, after: 1d, text: "Hi {first_name}, there are still a few times open this week: {booking_link}"}
+      - {key: nb_3, after: 3d, text: "Last note from me, {first_name}. If now isn't right, no problem. If it is: {booking_link}"}
+
+  confirmed:
+    name: "RK 2 - Confirmed"
+    enters: "An appointment is booked or moved to a new time"
+    needs: this_appointment_at_this_time
+    steps:
+      - {key: cf_now, after: 0m, text: "You're booked, {first_name}: {appointment_time}. Reply here if anything changes."}
+      - {key: cf_24h, before: 24h, text: "Reminder: we talk tomorrow, {appointment_time}."}
+      - {key: cf_1h, before: 1h, text: "See you in an hour, {first_name}: {appointment_time}."}
+
+  cancelled:
+    name: "RK 3 - Cancelled"
+    enters: "The appointment is cancelled and there is no other one"
+    needs: no_upcoming_appointment
+    steps:
+      - {key: ca_1, after: 10m, text: "Your call is cancelled, {first_name}. Want another time? {booking_link}"}
+      - {key: ca_2, after: 2d, text: "Hi {first_name}, happy to find you a new time whenever it suits: {booking_link}"}
+
+  no_show:
+    name: "RK 4 - No-show"
+    enters: "The appointment is marked as a no-show and there is no other one"
+    needs: no_upcoming_appointment
+    steps:
+      - {key: ns_1, after: 15m, text: "We missed you today, {first_name}. Shall we find another time? {booking_link}"}
+      - {key: ns_2, after: 1d, text: "Still want to talk, {first_name}? Here are the open times: {booking_link}"}
